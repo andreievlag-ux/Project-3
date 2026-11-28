@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Scholar — Web Services &amp; Service Integration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation Header: Strictly limited to Brand + LMS, PPT, Activities -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="5" width="26" height="22" rx="5" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M9 12H23M9 17H18M9 22H14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="22" cy="20" r="3" fill="#fed7b8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-eyebrow">ENG-402 · Service Architecture</span>
+          <span class="brand-title">Meridian Learning Studio</span>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Core Learning Sections">
+        <button type="button" class="nav-pill active" data-section="lms" aria-pressed="true">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span>LMS</span>
+        </button>
+        <button type="button" class="nav-pill" data-section="ppt" aria-pressed="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+          <span>PPT</span>
+        </button>
+        <button type="button" class="nav-pill" data-section="activities" aria-pressed="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Activities</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <!-- Hero Banner with Gradient Accent & Topic Illustration -->
+    <section class="course-hero" aria-label="Course Overview">
+      <div class="hero-content">
+        <span class="hero-badge">Curriculum Monograph · 6 Core Modules</span>
+        <h1>Web Services &amp; Service Integration</h1>
+        <p class="hero-subtitle">
+          Architectural Styles, Enterprise Protocols, and Contract-First API Engineering — bridging RESTful hypermedia, SOAP/WSDL governance, and OpenAPI 3.2 specifications.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary-light" data-jump-section="lms">
+            Explore Course Modules
+          </button>
+          <button type="button" class="btn btn-outline-light" data-jump-section="ppt">
+            Open Slide Decks
+          </button>
+          <button type="button" class="btn btn-outline-light" data-jump-section="activities">
+            Practice Activities
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="assets/hero-integration.jpg" alt="Editorial illustration of interconnected web service nodes, API contracts, and enterprise integration layers" id="hero-topic-image">
+        </div>
+        <div class="hero-meta-strip">
+          <span><strong>3</strong> Slide Decks</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>6</strong> Reading Modules</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>4</strong> Interactive Labs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LMS -->
+    <section id="section-lms" class="workspace-section active" aria-labelledby="lms-heading">
+      <div class="section-header-bar">
+        <div>
+          <span class="section-kicker">Structured Learning Management</span>
+          <h2 id="lms-heading">Course Modules &amp; Reading Path</h2>
+        </div>
+        <div class="lms-progress-pill" aria-live="polite">
+          <span id="lms-progress-text">0 of 6 lessons completed</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="lms-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lms-layout">
+        <!-- Learning Path Sidebar -->
+        <aside class="lms-sidebar" aria-label="Course Module Outline">
+          <div class="sidebar-card">
+            <div class="sidebar-card-head">
+              <h3>Learning Path</h3>
+              <span class="badge-soft">6 Modules</span>
+            </div>
+            <ol class="module-list" id="lms-module-list">
+              <!-- Populated by JS -->
+            </ol>
+          </div>
+        </aside>
+
+        <!-- Active Lesson Reader -->
+        <article class="lms-reader" id="lms-reader" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PPT -->
+    <section id="section-ppt" class="workspace-section" aria-labelledby="ppt-heading" hidden>
+      <div class="section-header-bar">
+        <div>
+          <span class="section-kicker">Presentation Library</span>
+          <h2 id="ppt-heading">Lecture Slide Decks &amp; Previews</h2>
+        </div>
+        <div class="ppt-header-controls">
+          <span class="badge-soft" id="ppt-deck-count">3 Decks · 19 Slides</span>
+        </div>
+      </div>
+
+      <!-- Deck Library Selector -->
+      <div class="deck-library-grid" id="deck-library-grid" role="tablist" aria-label="Slide Decks">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Slide Viewer Stage -->
+      <div class="ppt-stage-wrapper" id="ppt-stage-wrapper">
+        <div class="ppt-toolbar">
+          <div class="ppt-deck-info">
+            <span class="deck-tag" id="ppt-active-deck-tag">Deck 01</span>
+            <h3 id="ppt-active-deck-title">Loading deck...</h3>
+          </div>
+          <div class="ppt-nav-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="ppt-notes-toggle" aria-pressed="true">
+              Speaker Notes
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ppt-fullscreen-btn" title="Toggle presentation theater mode">
+              Focus View
+            </button>
+            <div class="slide-pager">
+              <button type="button" class="icon-btn" id="ppt-prev-btn" aria-label="Previous slide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="slide-counter" id="ppt-slide-counter">1 / 7</span>
+              <button type="button" class="icon-btn" id="ppt-next-btn" aria-label="Next slide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ppt-canvas-container">
+          <div class="slide-viewport" id="ppt-slide-viewport" tabindex="0" aria-label="Active Presentation Slide">
+            <!-- Active slide rendered here -->
+          </div>
+        </div>
+
+        <div class="ppt-notes-panel" id="ppt-notes-panel">
+          <span class="notes-label">Lecturer Notes</span>
+          <p id="ppt-notes-text"></p>
+        </div>
+
+        <!-- Thumbnail Preview Strip -->
+        <div class="ppt-thumbnails-wrap">
+          <div class="thumbnails-header">
+            <span>Slide Previews</span>
+            <span class="hint-text">Click any preview or use ← / → arrow keys</span>
+          </div>
+          <div class="ppt-thumbnails" id="ppt-thumbnails" role="list">
+            <!-- Slide preview thumbnails rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ACTIVITIES -->
+    <section id="section-activities" class="workspace-section" aria-labelledby="activities-heading" hidden>
+      <div class="section-header-bar">
+        <div>
+          <span class="section-kicker">Hands-On Practice &amp; Applied Tasks</span>
+          <h2 id="activities-heading">Interactive Learning Activities</h2>
+        </div>
+        <div class="activities-status-pill" id="activities-status-pill">
+          4 Interactive Tasks
+        </div>
+      </div>
+
+      <!-- Activity Switcher Cards -->
+      <div class="activity-tabs" id="activity-tabs" role="tablist" aria-label="Learning Activities">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Activity Workspace -->
+      <div class="activity-workspace" id="activity-workspace">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Meridian Learning Studio</strong> · Web Services &amp; Service Integration Curriculum</p>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-jump-section="lms">LMS</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-jump-section="ppt">PPT</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-jump-section="activities">Activities</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
